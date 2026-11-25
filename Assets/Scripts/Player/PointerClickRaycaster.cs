@@ -1,8 +1,17 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+public struct ClickData
+{
+    public Collider collider;
+}
+
 public class PointerClickRaycaster : MonoBehaviour
 {
+    private static PointerClickRaycaster instance;
+    public static PointerClickRaycaster Instance => instance ??= FindFirstObjectByType<PointerClickRaycaster>();
+
     [SerializeField] private Camera cam;
     [SerializeField] PlayerInputHandler inputHandler;
 
@@ -10,8 +19,16 @@ public class PointerClickRaycaster : MonoBehaviour
     [SerializeField] private float maxDistance = 100f;
     [SerializeField] private LayerMask layerMask = ~0;
 
+    public event Action<ClickData> OnClicked;
+
     private void Awake()
     {
+        if (instance != null && instance != this) {
+            Debug.LogError("Instance is not null!");
+            enabled = false;
+            return;
+        }
+
         if (cam == null) {
             Debug.LogError("cam is not valid!");
             enabled = false;
@@ -44,10 +61,18 @@ public class PointerClickRaycaster : MonoBehaviour
         var pointerPosition = Pointer.current.position.ReadValue();
         var ray = cam.ScreenPointToRay(pointerPosition);
 
-        if (Physics.Raycast(ray, out var hit, maxDistance, layerMask, QueryTriggerInteraction.Ignore)) {
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, maxDistance, layerMask, QueryTriggerInteraction.Ignore)) {
             if (hit.collider.TryGetComponent<IClickable>(out var clickable)) {
                 clickable.Click();
             }
         }
+
+        ClickData clickData = new() {
+            collider = hit.collider
+        };
+
+        OnClicked?.Invoke(clickData);
     }
 }

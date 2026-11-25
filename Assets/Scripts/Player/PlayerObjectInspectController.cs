@@ -3,12 +3,33 @@ using UnityEngine;
 
 public class PlayerObjectInspectController : MonoBehaviour
 {
-    public ObjectInspectComponent CurrentInspectObject {  get; private set; }
+    private static PlayerObjectInspectController instance;
+    public static PlayerObjectInspectController Instance => instance ??= FindFirstObjectByType<PlayerObjectInspectController>();
 
-    public event Action<ObjectInspectComponent> OnInspectObjectSet;
-    public event Action<ObjectInspectComponent> OnInspectObjectRemoved;
+    [SerializeField] private Transform inspectPoint;
+    public Transform InspectPoint => inspectPoint;
 
-    public bool TrySetInspectObject(ObjectInspectComponent component)
+    public ObjectInspectHandler CurrentInspectObject {  get; private set; }
+
+    public event Action<ObjectInspectHandler> OnInspectObjectSet;
+    public event Action<ObjectInspectHandler> OnInspectObjectRemoved;
+
+    private void Awake()
+    {
+        if (instance != null && instance != this) {
+            Debug.LogError("Instance is not null!");
+            Destroy(this);
+            return;
+        }
+
+        if (inspectPoint == null) {
+            Debug.LogError("inspectPoint is not valid!");
+        }
+
+        instance = this;
+    }
+
+    public bool TrySetInspectObject(ObjectInspectHandler component)
     {
         if (CurrentInspectObject != null)
             return false;
@@ -20,7 +41,7 @@ public class PlayerObjectInspectController : MonoBehaviour
         return true;
     }
 
-    public bool TryRemoveInspectObject(ObjectInspectComponent component)
+    public bool TryRemoveInspectObject(ObjectInspectHandler component)
     {
         if (component != CurrentInspectObject)
             return false;
