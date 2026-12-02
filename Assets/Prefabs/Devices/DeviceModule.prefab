@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4143843336062267865}
   - component: {fileID: 5241707822449351588}
   - component: {fileID: 1951902895854315919}
+  - component: {fileID: 1900916160401706220}
   m_Layer: 0
   m_Name: DeviceModule
   m_TagString: Untagged
@@ -68,6 +69,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a60a8feddc091b04eb7d7872fde3e68d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ApplianceModule
+  damageModulesData: []
+  CurrentDamageType: 0
 --- !u!114 &1951902895854315919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81,10 +84,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectController
   isSelected: 0
-  deselectOnClickOutside: 1
+  deselectOnClickOutsideType: 1
+  deselectOnOtherSelection: 1
   isClickable: 1
   selectCollider: {fileID: 4143843336062267865}
-  disableColliderOnSelect: 1
+  disableColliderOnSelect: 0
+--- !u!114 &1900916160401706220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664818273205652447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bec1ca1d6a38288499bdcb063446b953, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutlineController
+  selectController: {fileID: 1951902895854315919}
 --- !u!1 &5552667628598425926
 GameObject:
   m_ObjectHideFlags: 0

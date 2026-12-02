@@ -132,7 +132,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectController
   isSelected: 0
-  deselectOnClickOutside: 1
+  deselectOnClickOutsideType: 2
+  deselectOnOtherSelection: 0
   isClickable: 1
   selectCollider: {fileID: 830424588930280413}
   disableColliderOnSelect: 1

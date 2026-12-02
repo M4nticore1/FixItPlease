@@ -1,11 +1,41 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(SelectController))]
 public class DeviceModule : MonoBehaviour
 {
-    [SerializeField] List<ModuleDamageEntry> damageModulesData;
+    [SerializeField] private SelectController selectController;
+
+    [SerializeField] private List<ModuleDamageEntry> damageModulesData;
 
     public DeviceModuleDamageType CurrentDamageType = DeviceModuleDamageType.None;
+
+    public static event Action<DeviceModule> OnSelected;
+    public static event Action<DeviceModule> OnDeselected;
+
+    private void Awake()
+    {
+        if (selectController == null) {
+            Debug.LogError($"SelectController is not valid at {this}!");
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (selectController != null) {
+            selectController.OnSelected += HandleSelected;
+            selectController.OnDeselected += HandleDeselected;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (selectController != null) {
+            selectController.OnSelected -= HandleSelected;
+            selectController.OnDeselected -= HandleDeselected;
+        }
+    }
 
     public static DeviceModule Create(DeviceModule prefab, Transform transform, DeviceModuleData data)
     {
@@ -34,5 +64,15 @@ public class DeviceModule : MonoBehaviour
         }
 
         CurrentDamageType = data.DamageType;
+    }
+
+    private void HandleSelected()
+    {
+        OnSelected?.Invoke(this);
+    }
+
+    private void HandleDeselected()
+    {
+        OnDeselected?.Invoke(this);
     }
 }
