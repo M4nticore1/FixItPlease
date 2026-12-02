@@ -6,6 +6,9 @@ public class PlayerObjectInspectController : MonoBehaviour
     private static PlayerObjectInspectController instance;
     public static PlayerObjectInspectController Instance => instance ??= FindFirstObjectByType<PlayerObjectInspectController>();
 
+    [SerializeField] private PlayerPointerClickRaycaster pointerClickRaycaster;
+    public PlayerPointerClickRaycaster PointerClickRaycaster => pointerClickRaycaster;
+
     [SerializeField] private Transform inspectPoint;
     public Transform InspectPoint => inspectPoint;
 
@@ -31,10 +34,13 @@ public class PlayerObjectInspectController : MonoBehaviour
 
     public bool TrySetInspectObject(ObjectInspectHandler component)
     {
-        if (CurrentInspectObject != null)
+        if (component == null) {
+            Debug.LogError("ObjectInspectHandler is not valid!");
             return false;
+        }
 
         CurrentInspectObject = component;
+        UpdateInspectPointLength();
 
         OnInspectObjectSet?.Invoke(component);
 
@@ -46,11 +52,26 @@ public class PlayerObjectInspectController : MonoBehaviour
         if (component != CurrentInspectObject)
             return false;
 
+        RemoveInspectObject();
+
+        return true;
+    }
+
+    public void RemoveInspectObject()
+    {
         var lastObject = CurrentInspectObject;
         CurrentInspectObject = null;
 
         OnInspectObjectRemoved?.Invoke(lastObject);
+    }
 
-        return true;
+    private void UpdateInspectPointLength()
+    {
+        if (CurrentInspectObject != null) {
+            var position = inspectPoint.localPosition;
+            position.z = CurrentInspectObject.InspectDistance;
+
+            inspectPoint.localPosition = position;
+        }
     }
 }

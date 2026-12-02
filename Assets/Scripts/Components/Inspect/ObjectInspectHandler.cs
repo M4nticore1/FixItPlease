@@ -5,6 +5,11 @@ public class ObjectInspectHandler : MonoBehaviour
     private PlayerObjectInspectController PlayerInspectController => PlayerObjectInspectController.Instance;
 
     [SerializeField] private SelectController selectController;
+    [SerializeField] private Transform inspectPivot;
+
+    [SerializeField] private float inspectDistance = 1f;
+    public float InspectDistance => inspectDistance;
+
     [SerializeField] private float inspectMoveSpeed = 12f;
 
     private void Awake()
@@ -50,27 +55,31 @@ public class ObjectInspectHandler : MonoBehaviour
 
     private void MoveToInspectPosition()
     {
-        var position = transform.position;
+        var position = inspectPivot.position;
         position = Vector3.Lerp(position, PlayerInspectController.InspectPoint.position, inspectMoveSpeed * Time.deltaTime);
 
-        transform.position = position;
+        inspectPivot.position = position;
     }
 
     private void MoveToInitialPosition()
     {
-        var position = transform.localPosition;
+        var position = inspectPivot.localPosition;
         position = Vector3.Lerp(position, Vector3.zero, inspectMoveSpeed * Time.deltaTime);
 
-        transform.localPosition = position;
+        inspectPivot.localPosition = position;
     }
 
     private void HandleSelected()
     {
         selectController.IsClickable = false;
+
+        PlayerInspectController.TrySetInspectObject(this);
     }
 
     private void HandleDeselected()
     {
         selectController.IsClickable = true;
+
+        PlayerInspectController.TryRemoveInspectObject(this);
     }
 }

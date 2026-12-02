@@ -1,11 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class ApplianceRotationInputHandler : MonoBehaviour
+public class InspectObjectRotationInputHandler : MonoBehaviour
 {
     private PlayerInputHandler PlayerInputHandler => PlayerInputHandler.Instance;
 
-    [SerializeField] private ApplianceRotationController rotationController;
+    [SerializeField] private InspectObjectRotationController rotationController;
     [SerializeField] private SelectController selectController;
 
     [Header("Params")]
@@ -57,7 +57,7 @@ public class ApplianceRotationInputHandler : MonoBehaviour
     {
         if (!ShouldRotate()) return;
 
-        rotationController.AddRotation(value * rotationPower);
+        rotationController.AddTargetRotation(value * rotationPower);
     }
 
     private bool ShouldRotate()
