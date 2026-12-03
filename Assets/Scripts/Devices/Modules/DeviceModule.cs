@@ -5,6 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(SelectController))]
 public class DeviceModule : MonoBehaviour
 {
+    public static DeviceModule Selected { get; private set; }
+
     [SerializeField] private SelectController selectController;
 
     [SerializeField] private List<ModuleDamageEntry> damageModulesData;
@@ -68,6 +70,8 @@ public class DeviceModule : MonoBehaviour
 
     private void HandleSelected()
     {
+        Selected = this;
+
         OnSelected?.Invoke(this);
     }
 
