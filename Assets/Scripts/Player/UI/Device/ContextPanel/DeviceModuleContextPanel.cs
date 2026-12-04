@@ -1,8 +1,10 @@
 using UnityEngine;
 
-public class ToolsContextPanel : MonoBehaviour
+public class DeviceModuleContextPanel : MonoBehaviour
 {
-    private DeviceModule SelectedDeviceModule = DeviceModule.Selected;
+    private DeviceModule SelectedDeviceModule => DeviceModule.Selected;
+
+    [SerializeField] private AnimatedPanel animatedPanel;
 
     private void OnEnable()
     {
@@ -18,12 +20,12 @@ public class ToolsContextPanel : MonoBehaviour
 
     private void Show()
     {
-
+        animatedPanel.Show();
     }
 
     private void Hide()
     {
-
+        animatedPanel.Hide();
     }
 
     private void UpdateShown()

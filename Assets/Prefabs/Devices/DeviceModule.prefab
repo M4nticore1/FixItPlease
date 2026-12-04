@@ -69,6 +69,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a60a8feddc091b04eb7d7872fde3e68d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ApplianceModule
+  selectController: {fileID: 1951902895854315919}
   damageModulesData: []
   CurrentDamageType: 0
 --- !u!114 &1951902895854315919

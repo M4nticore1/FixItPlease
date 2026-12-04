@@ -77,6 +77,10 @@ public class DeviceModule : MonoBehaviour
 
     private void HandleDeselected()
     {
+        if (Selected != null && Selected == this) {
+            Selected = null;
+        }
+
         OnDeselected?.Invoke(this);
     }
 }

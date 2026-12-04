@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.Rendering.Universal;
 
-public class LayerColorReplaceFeature : ScriptableRendererFeature
+public class OutlineRenderFeature : ScriptableRendererFeature
 {
     [System.Serializable]
     public class Settings
@@ -15,20 +15,23 @@ public class LayerColorReplaceFeature : ScriptableRendererFeature
         public Color color = Color.magenta;
 
         [Header("Shaders")]
-        public Shader replaceShader; // Custom/LayerColorReplace
-        public Shader blurShader;    // Hidden/SimpleBlur
-        public Shader outlineShader; // Hidden/LayerOutlineComposite
+        public Shader replaceShader;
+        public Shader blurShader;
+        public Shader outlineShader;
 
         [Header("Outline")]
-        [Range(0f, 64f)] public float blurRadius = 8f;   // толщина обводки, пиксели экрана
-        [Range(0.1f, 8f)] public float intensity = 2f;   // плотность обводки
-        [Range(1, 16)] public int blurIterations = 4;  // гладкость
-        [Range(1, 4)] public int downsample = 2;      // скорость
+        [Range(0f, 64f)] public float blurRadius = 8f;
+        [Range(0.1f, 8f)] public float intensity = 2f;
+        [Range(1, 16)] public int blurIterations = 4;
+        [Range(1, 4)] public int downsample = 2;
+
+        [Header("Visibility")]
+        public bool seeThrough = true;
     }
 
     public Settings settings = new Settings();
 
-    class ColorReplacePass : ScriptableRenderPass
+    class OutlinePass : ScriptableRenderPass
     {
         class DrawData
         {
@@ -106,7 +109,19 @@ public class LayerColorReplaceFeature : ScriptableRendererFeature
 
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
         {
-            if (_replaceMat == null || _blurMat == null || _outlineMat == null) return;
+            if (_replaceMat == null) {
+                Debug.LogError("ReplaceMaterial is not valid!");
+                return;
+            }
+            if (_blurMat == null) {
+                Debug.LogError("BlurMaterial is not valid!");
+                return;
+            }
+            if (_outlineMat == null) {
+                Debug.LogError("OutlineMaterial is not valid!");
+                return;
+            }
+
             if (_s.blurRadius <= 0.01f || _s.blurIterations <= 0) return;
 
             var resourceData = frameData.Get<UniversalResourceData>();
@@ -140,7 +155,11 @@ public class LayerColorReplaceFeature : ScriptableRendererFeature
 
                 builder.UseRendererList(data.rendererList);
                 builder.SetRenderAttachment(layerTex, 0, AccessFlags.Write);
-                builder.SetRenderAttachmentDepth(resourceData.activeDepthTexture, AccessFlags.Read);
+
+                if (!_s.seeThrough) {
+                    builder.SetRenderAttachmentDepth(resourceData.activeDepthTexture, AccessFlags.Read);
+                }
+                
                 builder.AllowPassCulling(false);
 
                 builder.SetRenderFunc(static (DrawData d, RasterGraphContext ctx) =>
@@ -188,14 +207,14 @@ public class LayerColorReplaceFeature : ScriptableRendererFeature
         }
     }
 
-    ColorReplacePass _pass;
+    OutlinePass _pass;
     Material _replaceMat;
     Material _blurMat;
     Material _outlineMat;
 
     public override void Create()
     {
-        _pass = new ColorReplacePass { renderPassEvent = settings.renderPassEvent };
+        _pass = new OutlinePass { renderPassEvent = settings.renderPassEvent };
 
         CoreUtils.Destroy(_replaceMat);
         CoreUtils.Destroy(_blurMat);

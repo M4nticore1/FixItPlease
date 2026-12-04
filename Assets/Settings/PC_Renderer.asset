@@ -48,7 +48,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
   - {fileID: -9063703075198821312}
-  m_RendererFeatureMap: ad6b866f10d7b46c409c281d13423782
+  - {fileID: 5018718436069000728}
+  m_RendererFeatureMap: ad6b866f10d7b46c409c281d1342378218c698c9d311a645
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -77,6 +78,32 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
+--- !u!114 &5018718436069000728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fed2add3cfd90141aa0d057858d0fd3, type: 3}
+  m_Name: OutlineRenderFeature
+  m_EditorClassIdentifier: Assembly-CSharp::OutlineRenderFeature
+  m_Active: 1
+  settings:
+    renderPassEvent: 600
+    layerMask:
+      serializedVersion: 2
+      m_Bits: 64
+    color: {r: 1, g: 1, b: 1, a: 1}
+    replaceShader: {fileID: 4800000, guid: d479e7f92af74c14da138323eb422cb9, type: 3}
+    blurShader: {fileID: 4800000, guid: 8ff2360496b6f7040a9fdbea6ce12287, type: 3}
+    outlineShader: {fileID: 4800000, guid: 6279b6f0c8e09354ba243f35bf67e3ca, type: 3}
+    blurRadius: 5
+    intensity: 3
+    blurIterations: 2
+    downsample: 4
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 0

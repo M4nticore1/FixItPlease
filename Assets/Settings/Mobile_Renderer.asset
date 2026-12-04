@@ -109,6 +109,7 @@ MonoBehaviour:
     intensity: 3
     blurIterations: 2
     downsample: 4
+    seeThrough: 1
 --- !u!114 &2333489757546940863
 MonoBehaviour:
   m_ObjectHideFlags: 0
