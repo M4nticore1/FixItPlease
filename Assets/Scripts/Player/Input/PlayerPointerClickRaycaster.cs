@@ -2,11 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public struct ClickData
-{
-    public Collider collider;
-}
-
 public class PlayerPointerClickRaycaster : MonoBehaviour
 {
     private static PlayerPointerClickRaycaster instance;
@@ -15,14 +10,10 @@ public class PlayerPointerClickRaycaster : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private PlayerInputHandler inputHandler;
 
-    [Header("Params")]
-    [SerializeField] private float maxDistance = 100f;
-    [SerializeField] private LayerMask layerMask = ~0;
-
     [Range(0f, 1f)]
     [SerializeField] private float maxMoveThresholdPercent = 0.01f;
 
-    public event Action<ClickData> OnClicked;
+    public event Action<PointerRaycastHit> OnClicked;
 
     private Vector2 pressScreenPosition;
     private bool hasPressPosition;
@@ -89,20 +80,13 @@ public class PlayerPointerClickRaycaster : MonoBehaviour
             return;
         }
 
-        var ray = cam.ScreenPointToRay(releaseScreenPosition);
-
-        if (Physics.Raycast(ray, out RaycastHit hit, maxDistance, layerMask, QueryTriggerInteraction.Ignore)) {
-            if (hit.collider.TryGetComponent<IClickable>(out var clickable)) {
+        if (PointerUtils.GetRaycastHit(out var hit)) {
+            if (hit.gameObject.TryGetComponent<IClickable>(out var clickable)) {
                 clickable.Click();
             }
         }
 
-        ClickData clickData = new()
-        {
-            collider = hit.collider
-        };
-
-        OnClicked?.Invoke(clickData);
+        OnClicked?.Invoke(hit);
     }
 
     private bool IsPointerMovedBeyondThreshold(Vector2 startPos, Vector2 endPos)

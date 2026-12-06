@@ -12,10 +12,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: CRT_TV_Cover
       objectReference: {fileID: 0}
+    - target: {fileID: 821486941141088887, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 1437129806003920768, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 340966703005734679, guid: 706f1cfa570924941817abdf71dcde2f, type: 3}
+    - target: {fileID: 1768799857238292223, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1768799857238292223, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1768799857238292223, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1768799857238292223, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3095092743187603303, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -72,6 +92,10 @@ PrefabInstance:
       propertyPath: m_Center.z
       value: -0.03
       objectReference: {fileID: 0}
+    - target: {fileID: 5241707822449351588, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 2f86ae772c9f88f4bba0c173bbc3dd1c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

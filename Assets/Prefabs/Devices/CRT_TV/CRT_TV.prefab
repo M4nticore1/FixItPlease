@@ -44,15 +44,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e41266fb18f52a9468147fae7436730a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeviceModuleSlot
-  deviceModules:
-  - damage:
-      damageType: 0
-      damageChance: 0.5
-    modulePrefab: {fileID: 3976479087175568670, guid: 5c96ee29947b27d4b8c3cb5e83bf1107, type: 3}
-  - damage:
-      damageType: 1
-      damageChance: 0.5
-    modulePrefab: {fileID: 3976479087175568670, guid: 568d76a650876c34db47174e1211c154, type: 3}
+  possibleModules:
+  - {fileID: 11400000, guid: 25d3aeccbd3402c44b7c2c6b6ce46816, type: 2}
+  - {fileID: 11400000, guid: 8a1fc57f977335342b807d7149c75bae, type: 2}
 --- !u!1 &323155292016216615
 GameObject:
   m_ObjectHideFlags: 0
@@ -97,15 +91,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e41266fb18f52a9468147fae7436730a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeviceModuleSlot
-  deviceModules:
-  - damage:
-      damageType: 0
-      damageChance: 0.5
-    modulePrefab: {fileID: 3976479087175568670, guid: b9258faf371081e4e825cc8abe05e86c, type: 3}
-  - damage:
-      damageType: 1
-      damageChance: 0.5
-    modulePrefab: {fileID: 3976479087175568670, guid: b9258faf371081e4e825cc8abe05e86c, type: 3}
+  possibleModules:
+  - {fileID: 11400000, guid: 2f86ae772c9f88f4bba0c173bbc3dd1c, type: 2}
 --- !u!1001 &6192393381354519060
 PrefabInstance:
   m_ObjectHideFlags: 0

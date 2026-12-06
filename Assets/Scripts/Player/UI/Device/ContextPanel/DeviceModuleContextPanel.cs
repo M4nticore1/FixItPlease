@@ -1,50 +1,38 @@
 using UnityEngine;
 
-public class DeviceModuleContextPanel : MonoBehaviour
+public abstract class DeviceModuleContextPanel : MonoBehaviour
 {
-    private DeviceModule SelectedDeviceModule => DeviceModule.Selected;
-
+    [Header("Main")]
     [SerializeField] private AnimatedPanel animatedPanel;
 
-    private void OnEnable()
+    protected virtual void Awake()
     {
-        DeviceModule.OnSelected += HandleDeviceModuleSelected;
-        DeviceModule.OnDeselected += HandleDeviceModuleDeselected;
+
     }
 
-    private void OnDisable()
+    public void Show(DeviceModule module)
     {
-        DeviceModule.OnSelected -= HandleDeviceModuleSelected;
-        DeviceModule.OnDeselected -= HandleDeviceModuleDeselected;
-    }
+        if (module == null) {
+            Debug.LogError("Module is not valid!");
+            return;
+        }
 
-    private void Show()
-    {
         animatedPanel.Show();
+        HandleShown(module);
     }
 
-    private void Hide()
+    public void Hide(DeviceModule module)
     {
+        if (module == null) {
+            Debug.LogError("Module is not valid!");
+            return;
+        }
+
         animatedPanel.Hide();
+        HandleHidden(module);
     }
 
-    private void UpdateShown()
-    {
-        if (SelectedDeviceModule != null) {
-            Show();
-        }
-        else {
-            Hide();
-        }
-    }
+    protected abstract void HandleShown(DeviceModule module);
 
-    private void HandleDeviceModuleSelected(DeviceModule module)
-    {
-        UpdateShown();
-    }
-
-    private void HandleDeviceModuleDeselected(DeviceModule module)
-    {
-        UpdateShown();
-    }
+    protected abstract void HandleHidden(DeviceModule module);
 }

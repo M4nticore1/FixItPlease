@@ -3,26 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-[Serializable]
-public struct DeviceSlotEntry
-{
-    public ModuleDamageEntry damage;
-    public DeviceModule modulePrefab;
-}
-
 public class DeviceModuleSlot : MonoBehaviour
 {
-    [SerializeField] private DeviceSlotEntry[] deviceModules;
+    [SerializeField] private DeviceModuleDefinition[] possibleModules;
 
-    private Dictionary<DeviceSlotEntry, DeviceModule> devicesByDamage;
-    public IReadOnlyDictionary<DeviceSlotEntry, DeviceModule> DevicesByDamage {
+    private Dictionary<DeviceModuleDefinition, DeviceModule> devicesByDamage;
+    public IReadOnlyDictionary<DeviceModuleDefinition, DeviceModule> DevicesByDamage {
         get {
             if (devicesByDamage == null) {
                 devicesByDamage = new();
 
-                foreach (var entry in deviceModules) {
-                    if (!devicesByDamage.TryAdd(entry, entry.modulePrefab)) {
-                        Debug.LogError($"Duplicate {entry} in {this}, skipping.");
+                foreach (var module in possibleModules) {
+                    if (!devicesByDamage.TryAdd(module, module.ModulePrefab)) {
+                        Debug.LogError($"Duplicate {module} in {this}, skipping.");
                     }
                 }
             }
@@ -35,7 +28,7 @@ public class DeviceModuleSlot : MonoBehaviour
 
     public void SpawnRandomModule()
     {
-        SpawnModule(DeviceModuleData.Random(DevicesByDamage.Keys.Select(x => x.damage).ToArray()));
+        SpawnModule(DeviceModuleData.Random(DevicesByDamage.Keys.ToArray()));
     }
 
     public void SpawnModule(DeviceModuleData data)
@@ -64,6 +57,6 @@ public class DeviceModuleSlot : MonoBehaviour
 
     private DeviceModule TryGetDamagedModule(DeviceModuleDamageType damageType)
     {
-        return DevicesByDamage.FirstOrDefault(pair => pair.Key.damage.damageType == damageType).Value;
+        return DevicesByDamage.FirstOrDefault(pair => pair.Key.DamageType == damageType).Value;
     }
 }

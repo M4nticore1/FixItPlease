@@ -42,14 +42,14 @@ public static class PointerUtils
 
         // 3D
         var layerMask = ~LayerMask.GetMask("Ignore Raycast");
-        bool hasColliderHit = Physics.Raycast(ray, out RaycastHit colliderHit, Mathf.Infinity, layerMask);
+        var hasColliderHit = Physics.Raycast(ray, out RaycastHit colliderHit, Mathf.Infinity, layerMask);
 
         // UI
         var uiResults = new List<RaycastResult>();
         GetRaycastUIResults(uiResults);
 
         RaycastResult? closestWorldUI = null;
-        float closestUIDistance = Mathf.Infinity;
+        var closestUIDistance = Mathf.Infinity;
 
         foreach (var uiResult in uiResults) {
             var canvas = uiResult.module.GetComponent<Canvas>();

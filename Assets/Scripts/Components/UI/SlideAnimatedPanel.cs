@@ -11,6 +11,7 @@ public enum CloseMethod
 
 public class SlideAnimatedPanel : AnimatedPanel
 {
+    [Header("Slide Panel")]
     [SerializeField] private Canvas canvas;
 
     [Header("Screen Position")]
@@ -28,7 +29,6 @@ public class SlideAnimatedPanel : AnimatedPanel
 
     private Vector2 openedPosition;
     private Vector2 closedPosition;
-    private Vector2 targetPosition;
 
     protected override void Start()
     {
@@ -53,7 +53,6 @@ public class SlideAnimatedPanel : AnimatedPanel
     protected override void HandleShown()
     {
         openedPosition = CalculateOpenedPosition();
-        targetPosition = openedPosition;
 
         if (background != null) {
             background.raycastTarget = true;
@@ -64,7 +63,6 @@ public class SlideAnimatedPanel : AnimatedPanel
     protected override void HandleHidden()
     {
         closedPosition = CalculateClosedPosition();
-        targetPosition = closedPosition;
 
         if (background != null) {
             background.raycastTarget = false;

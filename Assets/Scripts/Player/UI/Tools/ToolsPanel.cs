@@ -2,15 +2,13 @@ using UnityEngine;
 
 public class ToolsPanel : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void CreateWidgets(DeviceModule module)
     {
-        
+
     }
 
-    // Update is called once per frame
-    void Update()
+    public void DestroyWidgets()
     {
-        
+
     }
 }

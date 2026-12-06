@@ -90,9 +90,9 @@ public class DeviceData
             return null;
         }
 
-        var query = slot.DevicesByDamage.Keys.Select(entry => entry.damage);
+        var query = slot.DevicesByDamage.Keys;
         if (onlyDamaged) {
-            query = query.Where(damage => damage.damageType != DeviceModuleDamageType.None);
+            query = query.Where(damage => damage.DamageType != DeviceModuleDamageType.None);
         }
 
         var damagesArray = query.ToArray();

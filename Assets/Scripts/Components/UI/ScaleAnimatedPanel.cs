@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class ScaleAnimatedPanel : AnimatedPanel
 {
+    [Header("Scale Panel")]
     [SerializeField] private Vector3 closedScale = Vector3.zero;
     [SerializeField] private Vector3 openedScale = Vector3.one;
 

@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CRT_TV_Screen
       objectReference: {fileID: 0}
+    - target: {fileID: 821486941141088887, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 3095092743187603303, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -68,6 +72,10 @@ PrefabInstance:
       propertyPath: m_Center.z
       value: 0.015
       objectReference: {fileID: 0}
+    - target: {fileID: 5241707822449351588, guid: df5ce342ed947f04692ab3ad6acd828d, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 25d3aeccbd3402c44b7c2c6b6ce46816, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

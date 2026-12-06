@@ -99,11 +99,9 @@ public class SelectController : MonoBehaviour, IClickable
         }
     }
 
-    private void HandleClicked(ClickData data)
+    private void HandleClicked(PointerRaycastHit hit)
     {
-        if (deselectOnClickOutsideType == OutsideClickType.None) return;
-
-        if (data.collider == null || (deselectOnClickOutsideType == OutsideClickType.Transform ? data.collider.transform != transform : data.collider.transform.root != transform.root)) {
+        if (ShouldHitDeselect(hit)) {
             SetSelected(false);
         }
     }
@@ -114,5 +112,20 @@ public class SelectController : MonoBehaviour, IClickable
         if (deselectOnOtherSelection && LastSelected != this) {
             SetSelected(false);
         }
+    }
+
+    private bool ShouldHitDeselect(PointerRaycastHit hit)
+    {
+        if (hit.uiHit != null) return false;
+
+        var go = hit.gameObject;
+        if (hit.gameObject != null) {
+            if (deselectOnClickOutsideType == OutsideClickType.Transform && go != gameObject)
+                return true;
+            if (deselectOnClickOutsideType == OutsideClickType.Root && go.transform.root != transform.root)           
+                return true;
+        }
+
+        return false;
     }
 }

@@ -14,20 +14,20 @@ public class DeviceModuleData
         return new DeviceModuleData();
     }
 
-    public static DeviceModuleData Random(IReadOnlyList<ModuleDamageEntry> possibleDamages)
+    public static DeviceModuleData Random(IReadOnlyList<DeviceModuleDefinition> possibleDamages)
     {
         if (possibleDamages == null || possibleDamages.Count == 0) {
             return Default();
         }
 
-        var maxChance = possibleDamages.Sum(x => Math.Max(0f, x.damageChance));
+        var maxChance = possibleDamages.Sum(x => Math.Max(0f, x.DamageChance));
 
         if (maxChance <= 0f) {
             var fallbackIndex = UnityEngine.Random.Range(0, possibleDamages.Count);
 
             return new DeviceModuleData
             {
-                DamageType = possibleDamages[fallbackIndex].damageType
+                DamageType = possibleDamages[fallbackIndex].DamageType
             };
         }
 
@@ -36,7 +36,7 @@ public class DeviceModuleData
         var damageIndex = possibleDamages.Count - 1;
 
         for (int i = 0; i < possibleDamages.Count; i++) {
-            cumulativeChance += Math.Max(0f, possibleDamages[i].damageChance);
+            cumulativeChance += Math.Max(0f, possibleDamages[i].DamageChance);
 
             if (targetChance < cumulativeChance) {
                 damageIndex = i;
@@ -46,7 +46,7 @@ public class DeviceModuleData
 
         return new DeviceModuleData
         {
-            DamageType = possibleDamages[damageIndex].damageType
+            DamageType = possibleDamages[damageIndex].DamageType
         };
     }
 }

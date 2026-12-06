@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(SelectController))]
@@ -7,17 +6,20 @@ public class DeviceModule : MonoBehaviour
 {
     public static DeviceModule Selected { get; private set; }
 
+    [SerializeField] private DeviceModuleDefinition definition;
+    public DeviceModuleDefinition Definition => definition;
+
     [SerializeField] private SelectController selectController;
-
-    [SerializeField] private List<ModuleDamageEntry> damageModulesData;
-
-    public DeviceModuleDamageType CurrentDamageType = DeviceModuleDamageType.None;
+    public SelectController SelectController => selectController;
 
     public static event Action<DeviceModule> OnSelected;
     public static event Action<DeviceModule> OnDeselected;
 
     private void Awake()
     {
+        if (definition == null) {
+            Debug.LogError($"Definition is not valid at {this}!");
+        }
         if (selectController == null) {
             Debug.LogError($"SelectController is not valid at {this}!");
         }
@@ -65,7 +67,7 @@ public class DeviceModule : MonoBehaviour
             return;
         }
 
-        CurrentDamageType = data.DamageType;
+
     }
 
     private void HandleSelected()
