@@ -111,6 +111,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &5292111622422111268 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7331150384895383978, guid: de83f1b68ce28d342b2e61ab2a94c248, type: 3}
+  m_PrefabInstance: {fileID: 3227991409152228750}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5709025361051124331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
 --- !u!1 &5709025361051124331 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7203130767636037605, guid: de83f1b68ce28d342b2e61ab2a94c248, type: 3}
@@ -130,6 +141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeviceModuleFixActionButton
   actionsPanel: {fileID: 0}
   button: {fileID: 210499566110600023}
+  layoutElement: {fileID: 5292111622422111268}
   content: {fileID: 8235870417438233405}
 --- !u!1 &8235870417438233405 stripped
 GameObject:

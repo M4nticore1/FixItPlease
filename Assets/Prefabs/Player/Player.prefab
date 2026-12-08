@@ -457,7 +457,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6388809374106910895, guid: d84cf5ce4e89164498b4fc30933a63a0, type: 3}
       propertyPath: m_Name
-      value: DeviceModuleContextPanel
+      value: ContextPanel
       objectReference: {fileID: 0}
     - target: {fileID: 6922251440086311385, guid: d84cf5ce4e89164498b4fc30933a63a0, type: 3}
       propertyPath: canvas

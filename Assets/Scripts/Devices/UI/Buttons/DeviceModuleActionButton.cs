@@ -10,7 +10,7 @@ public abstract class DeviceModuleActionButton : MonoBehaviour
     [SerializeField] private LayoutElement layoutElement;
     [SerializeField] private GameObject content;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         if (actionsPanel == null) {
             Debug.LogError($"ActionsPanel is not valid at {this}!");

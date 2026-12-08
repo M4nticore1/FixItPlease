@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public abstract class DeviceModuleContextButton : MonoBehaviour
+public abstract class ContextPanelButton : MonoBehaviour
 {
     protected DeviceModule SelectedDeviceModule => DeviceModule.Selected;
 

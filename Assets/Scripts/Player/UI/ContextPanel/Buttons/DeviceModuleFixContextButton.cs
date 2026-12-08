@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DeviceModuleFixContextButton : DeviceModuleContextButton
+public class DeviceModuleFixContextButton : ContextPanelButton
 {
     protected override void HandleClicked()
     {
